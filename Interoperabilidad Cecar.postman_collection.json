@@ -1,0 +1,339 @@
+{
+  "info": {
+    "_postman_id": "598c2dd9-9fc2-4294-8c3e-a36d684cf132",
+    "name": "Interoperabilidad Cecar",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49331535",
+    "_collection_link": "https://go.postman.co/collection/49331535-598c2dd9-9fc2-4294-8c3e-a36d684cf132?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get home",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            ""
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post solicitudes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"descripcion\": \"Necesito ayuda con Integración de soluciones\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/solicitudes",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            "solicitudes"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "Post validar-xml",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "<estudiante>\n    <codigo>20231001</codigo>\n    <nombre>Juan Perez</nombre>\n    <correo>juan@cecar.edu.co</correo>\n    <programa>Ingenieria de Sistemas</programa>\n</estudiante>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/validar-xml",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            "validar-xml"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "Get historial",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/historial",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            "historial"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post validar-estudiante",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"codigo\": \"20231001\",\r\n  \"nombre\": \"Juan Perez\",\r\n  \"correo\": \"juan@cecar.edu.co\",\r\n  \"programa\": \"Ingenieria de Sistemas\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/validar-estudiante",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            "validar-estudiante"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get errores",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/errores",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            "errores"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get eventos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/eventos",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            "eventos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get integracion",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/integracion",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            "integracion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post xml-json",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "<estudiante>\r\n    <codigo>20231001</codigo>\r\n    <nombre>Juan Perez</nombre>\r\n    <correo>juan@cecar.edu.co</correo>\r\n    <programa>Ingenieria de Sistemas</programa>\r\n</estudiante>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/xml-json",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            "xml-json"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post json-xml",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"codigo\": \"20231001\",\r\n  \"nombre\": \"Juan Perez\",\r\n  \"correo\": \"juan@cecar.edu.co\",\r\n  \"programa\": \"Ingenieria de Sistemas\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei.riker.replit.dev:8000/json-xml",
+          "protocol": "https",
+          "host": [
+            "c7095993-29dd-476f-afbb-dfb9f84280e4-00-yrsed9z5sfei",
+            "riker",
+            "replit",
+            "dev"
+          ],
+          "port": "8000",
+          "path": [
+            "json-xml"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
