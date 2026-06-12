@@ -1,0 +1,9 @@
+flask
+fastapi
+uvicorn
+requests
+sqlalchemy
+psycopg2-binary
+xmltodict
+dicttoxml
+lxml
